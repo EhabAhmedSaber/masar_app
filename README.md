@@ -1,17 +1,207 @@
-# masar_app
+# 🎓 تطبيق مسار التعليمي | Masar Educational App
 
-A new Flutter project.
+<div align="center">
 
-## Getting Started
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-green?style=for-the-badge)
+![State Management](https://img.shields.io/badge/State%20Management-Bloc%20%2F%20Cubit-blueviolet?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web-orange?style=for-the-badge)
 
-This project is a starting point for a Flutter application.
+<br/>
 
-A few resources to get you started if this is your first Flutter project:
+**منصة تعليمية متكاملة للطلاب توفر تجربة تعلم ذكية، تفاعلية، ومنظمة وفق أعلى معايير تصميم وتطوير تطبيقات الهواتف الذكية.**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+[المميزات](#-المميزات-الرئيسية) • [هيكل المشروع](#-هندسة-المشروع-clean-architecture) • [التقنيات المستخدمة](#-التقنيات-وحزم-العمل) • [طريقة التشغيل](#-طريقة-التشغيل-والتثبيت) • [بناء نسخة الإنتاج](#-بناء-نسخة-الإنتاج-release-apk)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+</div>
+
+---
+
+## 📱 نظرة عامة | Overview
+
+تطبيق **مسار (Masar App)** هو تطبيق تعليمي حديث تم بناؤه باستخدام **Flutter** و **Clean Architecture** ليقدم تجربة سلسة ومتكاملة للطلاب والمعلمين، تشمل متابعة المناهج الدراسية، مشاهدة الحصص التفاعلية، حل الاختبارات بمختلف أنواعها، متابعة الأخطاء عبر «كراسة الغلطات»، وإدارة المحفظة المالية ومتابعة الامتحانات المؤرخة بلحظة انطلاقها.
+
+---
+
+## ✨ المميزات الرئيسية | Key Features
+
+### 1. 📊 الصفحة الرئيسية الذكية (Today Dashboard)
+- **كمّل من آخر نقطة:** متابعة الحصة الحالية مباشرة بضغطة زر واحدة مع شريط تقدم ذكي.
+- **هامش الغلط:** عرض أبرز أخطاء الطالب الحديثة مع إمكانية مراجعتها أو فتح الحصة الخاصة بها مباشرة.
+- **امتحان اليوم والعدّاد التنازلي الحي:**
+  - عرض حالة الامتحان المؤرخ (`upcoming`, `available`).
+  - عداد تنازلي لحظي (`HH:MM:SS`) ينبض محلياً كل ثانية وبمجرد انتهاء الوقت يتحول الامتحان تلقائياً إلى متاح ويظهر زر «دخول الامتحان».
+- **المحفظة وعرض اليوم:** عرض الرصيد المالي الحالي وعروض الكورسات الحصرية مع إمكانية الشراء الفوري وتحديث الرصيد اللحظي.
+
+### 2. 📝 محرك الاختبارات المتطور (Dynamic Quiz Engine)
+- **تنوع الأسئلة:**
+  - **الاختيار من متعدد (MCQ):** دعم الاختيار الفردي والمتعدد للإجابات الصحيحة.
+  - **صح أم خطأ (True / False):** واجهة مخصصة وواضحة وسهلة الاستخدام.
+  - **املأ الفراغات (Fill in the blanks):** حقول إدخال ديناميكية متوافقة مع عدد الفراغات بالسؤال.
+- **عرض المعادلات الرياضية وتنسيقات HTML:**
+  - دعم عرض الكسور الرياضية المعقدة والأسس الرياضية باتجاه `LTR` عبر ويدجت `HtmlMathText`.
+  - دعم وسوم التنسيق مثل الفقرات، القوائم، الخط العريض والمائل، والصور التوضيحية داخل الأسئلة والخيارات.
+- **شاشة النتيجة والمراجعة:** إحصائيات دقيقة للإجابات الصحيحة والخاطئة والنسبة المئوية مع مراجعة كاملة لكل سؤال.
+
+### 3. 📖 كراسة الغلطات (Mistakes Margin Notebook)
+- شاشة مستقلة مخصصة (`/margin`) تجمع كل الأسئلة التي أخطأ بها الطالب من جميع الاختبارات.
+- عرض السؤال، الصورة المرفقة، إجابة الطالب، والإجابة النموذجية الصحيحة.
+- إمكانية الانتقال المباشر للحصة المرتبطة بالسؤال لإعادة مذاكرتها.
+- مزامنة فورية وتحديث آلي لعداد الهامش بعد تسليم أي محاولة جديدة.
+
+### 4. 📚 منهج الكورس وقفل التسلسل (Course Curriculum & Progression)
+- تنظيم المنهج في أقسام دراسية (Sections) وحصص (Lessons).
+- نظام قفل ذكي للدروس والامتحانات يعتمد على:
+  - حالة الاشتراك في الكورس.
+  - إتمام الدروس السابقة أو اجتياز اختباراتها الإجبارية.
+  - مواعيد بدء وانتهاء الامتحانات المؤرخة.
+- عرض أسباب القفل بلغة عربية واضحة (لم يحن الموعد، انتهى الموعد، يلزم اجتياز الاختبار السابق، غير مشترك).
+
+### 5. 💰 نظام المحفظة والمدفوعات (Wallet System)
+- عرض الرصيد وسجل المعاملات والعمليات المالية.
+- شحن الرصيد وشراء الكورسات والعروض الخاصة بسهولة.
+
+### 6. 🎨 تجربة مستخدم عربية أصيلة (RTL & Masar UI System)
+- واجهة مصممة بالكامل من اليمين لليسار (RTL) متناسقة مع اللغة العربية.
+- استخدام خط **Cairo** المتميز.
+- مكتبة مكونات مخصصة وقابلة لإعادة الاستخدام: `MasarCard`, `MasarButton`, `MasarBadge`, `MasarTextField`, `MasarShimmer`, `ScaleTap`.
+
+---
+
+## 🏛 هندسة المشروع | Clean Architecture
+
+تم بناء التطبيق باتباع مبادئ **Clean Architecture** الموصى بها عالمياً لضمان قابلية التوسع والصيانة والاختبار (Maintainability & Testability):
+
+```text
+lib/
+├── core/                        # المكونات الأساسية المشتركة
+│   ├── animations/              # انتقالات وتأثيرات الضغط التفاعلية
+│   ├── constants/               # الثوابت (الألوان، النصوص، مسارات الـ API)
+│   ├── di/                      # حقن التبعيات (GetIt Dependency Injection)
+│   ├── errors/                  # معالجة الأخطاء والاستثناءات (Failures & Exceptions)
+│   ├── network/                 # عميل الشبكة واعتراض الطلبات (Dio & AuthInterceptor)
+│   ├── router/                  # التوجيه والتنقل (GoRouter مع StatefulShellRoute)
+│   ├── storage/                 # التخزين الآمن والمحلي (SecureStorage & SharedPreferences)
+│   ├── theme/                   # سمة التطبيق والألوان المتناسقة
+│   ├── utils/                   # دوال مساعدة ومترجمات أسباب القفل
+│   └── widgets/                 # ويدجتس مسار المشتركة (Buttons, Cards, Badges, HTML/Math)
+│
+└── features/                    # الميزات الوظيفية المقسمة في طبقات
+    ├── auth/                    # المصادقة (تسجيل الدخول، إنشاء الحساب، استعادة الرمز)
+    ├── home/                    # الصفحة الرئيسية وبلوكات اليوم الذكية
+    ├── courses/                 # تصفح الكورسات وتفاصيل المناهج والاشتراك
+    ├── my_courses/              # كورساتي المشترك بها ونسب الإنجاز
+    ├── lessons/                 # تفاصيل الحصة ومشغل الفيديو والمرفقات
+    ├── quizzes/                 # جلسات الاختبارات والأسئلة والتسليم والمراجعة
+    ├── exams/                   # الامتحانات الشاملة والمؤرخة وجدول المواعيد
+    ├── margin/                  # كراسة الغلطات ومراجعة الأخطاء
+    ├── wallet/                  # المحفظة وشحن الرصيد والعمليات
+    ├── grades/                  # سجل الدرجات والتقييمات
+    ├── notifications/           # الإشعارات والتنبيهات
+    └── profile/                 # الملف الشخصي وتعديل البيانات
+```
+
+تتكون كل ميزة (`feature`) من ثلاث طبقات معزولة:
+1. **Data Layer:** نماذج البيانات (`Models`) ومصادر البيانات عن بُعد (`DataSources`) ومستودعات البيانات (`Repositories Implementation`).
+2. **Domain Layer:** الكيانات الأساسية (`Entities`) وعقود المستودعات (`Repository Interfaces`).
+3. **Presentation Layer:** إدارة الحالة (`Cubit / Bloc`) والشاشات والويدجتس الخاصة بها (`Pages & Widgets`).
+
+---
+
+## 🛠 التقنيات وحزم العمل | Tech Stack
+
+| الحزمة / التقنية | الاستخدام |
+|------------------|------------|
+| **Flutter 3.x / Dart 3.x** | إطار العمل ولغة البرمجة الأساسية |
+| **flutter_bloc** | إدارة حالة التطبيق بكفاءة (State Management) |
+| **get_it** | حقن التبعيات والخدمات (Dependency Injection) |
+| **dio** | عميل قوي لإدارة طلبات الـ HTTP والـ Interceptors |
+| **go_router** | إدارة التنقل المتقدم و IndexedStack للـ Bottom Navigation |
+| **flutter_secure_storage** | تخزين التوكنات وبيانات الدخول الحساسة بشكل مشفر |
+| **shared_preferences** | حفظ التفضيلات والإعدادات المحلية البسيطة |
+| **google_fonts (Cairo)** | الخط العربي الرسمي المتناسق للهوية البصرية |
+| **webview_flutter** | عرض محتويات الويب ومشغلات الفيديو المدمجة |
+| **flutter_test** | إجراء اختبارات الوحدة واختبارات الويدجتس |
+
+---
+
+## 🚀 طريقة التشغيل والتثبيت | Getting Started
+
+### المتطلبات المسبقة:
+- تثبيت [Flutter SDK](https://docs.flutter.dev/get-started/install) (إصدار 3.10 فما فوق).
+- بيئة تطوير مناسبة: VS Code أو Android Studio.
+- محاكي (Emulator) أو جهاز حقيقي مفعل به وضع التصحيح (USB Debugging).
+
+### خطوات التشغيل:
+
+1. **استنساخ المستودع (Clone Repository):**
+   ```bash
+   git clone https://github.com/EhabAhmedSaber/masar_app.git
+   cd masar_app
+   ```
+
+2. **تثبيت الحزم والاعتماديات:**
+   ```bash
+   flutter pub get
+   ```
+
+3. **تشغيل الفحص والتحليل (Code Analysis):**
+   ```bash
+   flutter analyze
+   ```
+
+4. **تشغيل الاختبارات (Tests):**
+   ```bash
+   flutter test
+   ```
+
+5. **تشغيل التطبيق في وضع التطوير (Debug Mode):**
+   ```bash
+   flutter run
+   ```
+
+---
+
+## 📦 بناء نسخة الإنتاج | Release APK
+
+لبناء ملف APK مخصص للإنتاج بأعلى أداء وأصغر حجم عبر ميزات الـ Tree-shaking والـ R8 Shrinking:
+
+```bash
+flutter build apk --release
+```
+
+يتم إنشاء ملف الـ APK في المسار:
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+---
+
+## 🧪 الاختبارات الآلية | Testing
+
+يحتوي المشروع على حزمة اختبارات شاملة تغطي:
+- اختبارات نماذج البيانات والتحويلات من وإلى JSON.
+- اختبارات منطق الـ Cubit وحالات النجاح والخطأ.
+- اختبارات محرك الأسئلة الرياضية والكسور والأسس.
+- اختبارات العدّاد التنازلي التفاعلي للامتحانات.
+- اختبارات قفل المحتوى وتسلسل الدروس.
+
+لتشغيل كافة الاختبارات:
+```bash
+flutter test
+```
+
+---
+
+## 👤 المطور | Developer
+
+**إيهاب أحمد صابر (Ehab Ahmed Saber)**
+- GitHub: [@EhabAhmedSaber](https://github.com/EhabAhmedSaber)
+- Email: ehabahmedelsheikh@gmail.com
+
+---
+
+<div align="center">
+صُنع بكل ❤️ لتقديم أفضل تجربة تعليمية للطلاب
+</div>
